@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGUILUCHASSHOPPING</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f2f2f2;
+    color: #222;
+}
+
+header {
+    background: #292929;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    background: #444;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 25px;
+}
+
+.producto {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+.producto img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+}
+
+.producto h2 {
+    font-size: 20px;
+}
+
+.precio {
+    color: #16833c;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+button {
+    background: #292929;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #555;
+}
+
+.carrito {
+    background: white;
+    margin: 25px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.item {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+.total {
+    font-size: 23px;
+    font-weight: bold;
+    color: green;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+footer {
+    background: #292929;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🦅 AGUILUCHASSHOPPING 🦅</h1>
+    <p>Tu tienda de libros y productos escolares</p>
+</header>
+
+<nav>
+    <a href="#productos">Productos</a>
+    <a href="#carrito">Mi carrito 🛒</a>
+</nav>
+
+<h2 style="text-align:center" id="productos">
+    Nuestros productos
+</h2>
+
+<div class="contenedor">
+
+    <div class="producto">
+        <img src="https://placehold.co/300x230?text=Ingles"
+             alt="Libro de Inglés">
+        <h2>Inglés</h2>
+        <p class="precio">$100.00</p>
+        <button onclick="agregar(1)">
+            Agregar al carrito
+        </button>
+    </div>
+
+    <div class="producto">
+        <img src="https://placehold.co/300x230?text=Matematicas"
+             alt="Libro de Matemáticas">
+        <h2>Matemáticas</h2>
+        <p class="precio">$250.00</p>
+        <button onclick="agregar(2)">
+            Agregar al carrito
+        </button>
+    </div>
+
+    <div class="producto">
+        <img src="https://placehold.co/300x230?text=Energia"
+             alt="Libro de Energía">
+        <h2>La energía en los procesos de la vida diaria</h2>
+        <p class="precio">$200.00</p>
+        <button onclick="agregar(3)">
+            Agregar al carrito
+        </button>
+    </div>
+
+</div>
+
+<section class="carrito" id="carrito">
+
+    <h2>🛒 Mi carrito de compras</h2>
+
+    <div id="lista">
+        Tu carrito está vacío.
+    </div>
+
+    <p class="total">
+        Total: $<span id="total">0.00</span>
+    </p>
+
+    <h2>Finalizar compra</h2>
+
+    <form id="formulario">
+
+        <label>Nombre del cliente:</label>
+        <input type="text" id="nombre"
+               placeholder="Escribe tu nombre" required>
+
+        <label>Teléfono:</label>
+        <input type="tel" id="telefono"
+               placeholder="Escribe tu teléfono"
+               required>
+
+        <label>Método de pago:</label>
+        <select id="pago" required>
+            <option value="">Selecciona un método</option>
+            <option value="Pago al recibir">
+                Pago al recibir
+            </option>
+        </select>
+
+        <button type="submit">
+            Comprar ahora
+        </button>
+
+    </form>
+
+</section>
+
+<footer>
+    <p>AGUILUCHASSHOPPING © 2026</p>
+    <p>Gracias por comprar con nosotros</p>
+</footer>
+
+<script>
+
+// Productos de la tienda
+const productos = [
+    {id: 1, nombre: "Inglés", precio: 100},
+    {id: 2, nombre: "Matemáticas", precio: 250},
+    {id: 3, nombre: "La energía en los procesos de la vida diaria", precio: 200}
+];
+
+// Carrito
+let carrito = [];
+
+// Agregar productos
+function agregar(id) {
+
+    let producto = productos.find(p => p.id === id);
+
+    let existente = carrito.find(p => p.id === id);
+
+    if (existente) {
+        existente.cantidad++;
+    } else {
+        carrito.push({
+            ...producto,
+            cantidad: 1
+        });
+    }
+
+    mostrarCarrito();
+
+}
+
+// Mostrar carrito
+function mostrarCarrito() {
+
+    let lista = document.getElementById("lista");
+    let total = 0;
+
+    lista.innerHTML = "";
+
+    if (carrito.length === 0) {
+        lista.innerHTML = "Tu carrito está vacío.";
+    }
+
+    carrito.forEach(producto => {
+
+        let subtotal = producto.precio * producto.cantidad;
+
+        total += subtotal;
+
+        lista.innerHTML += `
+            <div class="item">
+                <h3>${producto.nombre}</h3>
+
+                Precio: $${producto.precio.toFixed(2)}
+
+                <br>
+
+                Cantidad: ${producto.cantidad}
+
+                <br>
+
+                Subtotal: $${subtotal.toFixed(2)}
+
+                <br>
+
+                <button onclick="cambiarCantidad(${producto.id}, 1)">
+                    +
+                </button>
+
+                <button onclick="cambiarCantidad(${producto.id}, -1)">
+                    -
+                </button>
+
+                <button onclick="eliminar(${producto.id})">
+                    Eliminar
+                </button>
+            </div>
+        `;
+
+    });
+
+    document.getElementById("total").textContent =
+        total.toFixed(2);
+
+}
+
+// Cambiar cantidad
+function cambiarCantidad(id, cambio) {
+
+    let producto = carrito.find(p => p.id === id);
+
+    producto.cantidad += cambio;
+
+    if (producto.cantidad <= 0) {
+        eliminar(id);
+        return;
+    }
+
+    mostrarCarrito();
+
+}
+
+// Eliminar producto
+function eliminar(id) {
+
+    carrito = carrito.filter(p => p.id !== id);
+
+    mostrarCarrito();
+
+}
+
+// Finalizar compra
+document.getElementById("formulario")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (carrito.length === 0) {
+        alert("Agrega productos antes de comprar.");
+        return;
+    }
+
+    let nombre = document.getElementById("nombre").value;
+    let telefono = document.getElementById("telefono").value;
+    let pago = document.getElementById("pago").value;
+
+    let total = carrito.reduce(
+        (suma, p) => suma + p.precio * p.cantidad, 0
+    );
+
+    let resumen = carrito.map(p =>
+        `${p.nombre} x${p.cantidad}`
+    ).join("\n");
+
+    alert(
+        "¡COMPRA REGISTRADA!\n\n" +
+        "Cliente: " + nombre + "\n" +
+        "Teléfono: " + telefono + "\n\n" +
+        "Productos:\n" + resumen + "\n\n" +
+        "Total: $" + total.toFixed(2) + "\n" +
+        "Pago: " + pago
+    );
+
+    carrito = [];
+
+    mostrarCarrito();
+
+    document.getElementById("formulario").reset();
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de alumno</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(120deg, #182848, #4b6cb7);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            background: white;
+            width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0005;
+        }
+
+        h2 {
+            text-align: center;
+            color: #273c75;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 13px;
+            color: #273c75;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #4b6cb7;
+        }
+
+        .fila {
+            display: flex;
+            gap: 12px;
+        }
+
+        .fila div {
+            width: 50%;
+        }
+
+        .aceptar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 18px 0;
+            font-size: 13px;
+        }
+
+        .aceptar input {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #273c75;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #4b6cb7;
+        }
+
+        .cuenta {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        a {
+            color: #273c75;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h2>Crear cuenta</h2>
+        <p>Ingresa tus datos para registrarte</p>
+
+        <form id="registro">
+
+            <label>Nombre</label>
+            <input type="text" placeholder="Escribe tu nombre" required>
+
+            <label>Apellidos</label>
+            <input type="text" placeholder="Escribe tus apellidos" required>
+
+            <label>Número de control</label>
+            <input type="text" placeholder="Número de control" required>
+
+            <label>Contraseña</label>
+            <input type="password" id="password" placeholder="Crea una contraseña" required>
+
+            <label>Confirmar contraseña</label>
+            <input type="password" id="confirmar" placeholder="Repite tu contraseña" required>
+
+            
+            <div class="fila">
+                <div>
+                    <label>Semestre</label>
+                    <select required>
+                        <option value="">Seleccionar</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Turno</label>
+                    <select required>
+                        <option value="">Seleccionar</option>
+                        <option>Matutino</option>
+                        <option>Vespertino</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="aceptar">
+                <input type="checkbox" required>
+                <span>Confirmo que mis datos son correctos</span>
+            </div>
+
+            <button type="submit">Crear cuenta</button>
+
+        </form>
+
+        <div class="cuenta">
+            ¿Ya tienes una cuenta?
+            <a href="#">Iniciar sesión</a>
+        </div>
+
+    </div>
+
+    <script>
+const formulario = document.getElementById("registro");
+
+formulario.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let password = document.getElementById("pass").value;
+    let confirmar = document.getElementById("confirmar").value;
+
+    if (password !== confirmar) {
+        alert("Las contraseñas no coinciden");
+        return;
+    }
+
+    alert("¡Registro exitoso!");
+
+    window.location.assign("login.html");
+});
+</script>
+    </script>
+
+</body>
+</html>
