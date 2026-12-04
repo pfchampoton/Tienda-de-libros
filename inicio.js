@@ -1,3 +1,4 @@
+// Este código permite comprar un solo libro, mostrar el carrito, eliminar productos y buscar libros.
 let carrito = [];
 
 function comprar(producto, precio) {
