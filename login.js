@@ -1,3 +1,4 @@
+// Este código verifica los datos del usuario, inicia sesión y lo dirige a la página principal.
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
