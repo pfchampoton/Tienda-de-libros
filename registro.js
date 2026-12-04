@@ -1,3 +1,4 @@
+// Este código verifica que las contraseñas coincidan, registra al usuario y lo envía a iniciar sesión.
 document.getElementById("registroForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
