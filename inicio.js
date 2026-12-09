@@ -1,57 +1,57 @@
 // Este código permite comprar un solo libro, mostrar el carrito, eliminar productos y buscar libros.
-let carrito = [];
+let cart = [];
 
-function comprar(producto, precio) {
+function buy(product, price) {
 
-    if (carrito.length >= 1) {
-        alert("¡Solo se puede agregar 1 libro al carrito!");
+    if (cart.length >= 1) {
+        alert("Only 1 book can be added to the cart!");
         return;
     }
 
-    carrito.push({
-        nombre: producto,
-        precio: precio
+    cart.push({
+        name: product,
+        price: price
     });
 
-    mostrarCarrito();
+    showCart();
 }
 
-function mostrarCarrito() {
-    let lista = document.getElementById("lista-carrito");
+function showCart() {
+    let list = document.getElementById("cart-list");
     let total = document.getElementById("total");
 
-    lista.innerHTML = "";
+    list.innerHTML = "";
 
-    let suma = 0;
+    let sum = 0;
 
-    carrito.forEach((producto, indice) => {
-        suma += producto.precio;
+    cart.forEach((product, index) => {
+        sum += product.price;
 
-        lista.innerHTML += `
+        list.innerHTML += `
             <div>
-                ${producto.nombre} - $${producto.precio}
-                <button onclick="eliminarProducto(${indice})">
-                    Quitar
+                ${product.name} - $${product.price}
+                <button onclick="removeProduct(${index})">
+                    Remove
                 </button>
             </div>
         `;
     });
 
-    total.textContent = suma.toFixed(2);
+    total.textContent = sum.toFixed(2);
 }
 
-function eliminarProducto(indice) {
-    carrito.splice(indice, 1);
-    mostrarCarrito();
+function removeProduct(index) {
+    cart.splice(index, 1);
+    showCart();
 }
 
-function buscarProductos() {
-    let texto = document.getElementById("buscador").value.toLowerCase();
-    let productos = document.querySelectorAll(".producto");
+function searchProducts() {
+    let text = document.getElementById("search-box").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
 
-    productos.forEach(producto => {
-        let nombre = producto.querySelector("h2").textContent.toLowerCase();
+    products.forEach(product => {
+        let name = product.querySelector("h2").textContent.toLowerCase();
 
-        producto.style.display = nombre.includes(texto) ? "" : "none";
+        product.style.display = name.includes(text) ? "" : "none";
     });
 }
