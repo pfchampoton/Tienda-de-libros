@@ -1,10 +1,11 @@
 <!-- Este código crea un formulario para registrar alumnos, validar sus contraseñas y acceder al inicio de sesión. -->
+
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de alumno</title>
+    <title>Student Registration</title>
 
     <style>
         * {
@@ -22,7 +23,7 @@
             padding: 20px;
         }
 
-        .contenedor {
+        .container {
             background: white;
             width: 420px;
             padding: 30px;
@@ -62,16 +63,16 @@
             border-color: #4b6cb7;
         }
 
-        .fila {
+        .row {
             display: flex;
             gap: 12px;
         }
 
-        .fila div {
+        .row div {
             width: 50%;
         }
 
-        .aceptar {
+        .accept {
             display: flex;
             align-items: center;
             gap: 8px;
@@ -79,7 +80,7 @@
             font-size: 13px;
         }
 
-        .aceptar input {
+        .accept input {
             width: auto;
         }
 
@@ -98,7 +99,7 @@
             background: #4b6cb7;
         }
 
-        .cuenta {
+        .account {
             text-align: center;
             margin-top: 20px;
             font-size: 14px;
@@ -112,34 +113,33 @@
 
 <body>
 
-    <div class="contenedor">
+    <div class="container">
 
-        <h2>Crear cuenta</h2>
-        <p>Ingresa tus datos para registrarte</p>
+        <h2>Create Account</h2>
+        <p>Enter your information to register</p>
 
         <form id="registro">
 
-            <label>Nombre</label>
-            <input type="text" placeholder="Escribe tu nombre" required>
+            <label>First Name</label>
+            <input type="text" placeholder="Enter your first name" required>
 
-            <label>Apellidos</label>
-            <input type="text" placeholder="Escribe tus apellidos" required>
+            <label>Last Name</label>
+            <input type="text" placeholder="Enter your last name" required>
 
-            <label>Número de control</label>
-            <input type="text" placeholder="Número de control" required>
+            <label>Student ID Number</label>
+            <input type="text" placeholder="Student ID Number" required>
 
-            <label>Contraseña</label>
-            <input type="password" id="password" placeholder="Crea una contraseña" required>
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Create a password" required>
 
-            <label>Confirmar contraseña</label>
-            <input type="password" id="confirmar" placeholder="Repite tu contraseña" required>
+            <label>Confirm Password</label>
+            <input type="password" id="confirmar" placeholder="Repeat your password" required>
 
-            
-            <div class="fila">
+            <div class="row">
                 <div>
-                    <label>Semestre</label>
+                    <label>Semester</label>
                     <select required>
-                        <option value="">Seleccionar</option>
+                        <option value="">Select</option>
                         <option>1</option>
                         <option>2</option>
                         <option>3</option>
@@ -150,50 +150,49 @@
                 </div>
 
                 <div>
-                    <label>Turno</label>
+                    <label>Shift</label>
                     <select required>
-                        <option value="">Seleccionar</option>
-                        <option>Matutino</option>
-                        <option>Vespertino</option>
+                        <option value="">Select</option>
+                        <option>Morning</option>
+                        <option>Afternoon</option>
                     </select>
                 </div>
             </div>
 
-            <div class="aceptar">
+            <div class="accept">
                 <input type="checkbox" required>
-                <span>Confirmo que mis datos son correctos</span>
+                <span>I confirm that my information is correct</span>
             </div>
 
-            <button type="submit">Crear cuenta</button>
+            <button type="submit">Create Account</button>
 
         </form>
 
-        <div class="cuenta">
-            ¿Ya tienes una cuenta?
-            <a href="#">Iniciar sesión</a>
+        <div class="account">
+            Already have an account?
+            <a href="login.html">Log In</a>
         </div>
 
     </div>
 
     <script>
-const formulario = document.getElementById("registro");
+        const formulario = document.getElementById("registro");
 
-formulario.addEventListener("submit", function(event) {
-    event.preventDefault();
+        formulario.addEventListener("submit", function(event) {
+            event.preventDefault();
 
-    let password = document.getElementById("pass").value;
-    let confirmar = document.getElementById("confirmar").value;
+            let password = document.getElementById("password").value;
+            let confirmar = document.getElementById("confirmar").value;
 
-    if (password !== confirmar) {
-        alert("Las contraseñas no coinciden");
-        return;
-    }
+            if (password !== confirmar) {
+                alert("Passwords do not match");
+                return;
+            }
 
-    alert("¡Registro exitoso!");
+            alert("Registration successful!");
 
-    window.location.assign("login.html");
-});
-</script>
+            window.location.assign("login.html");
+        });
     </script>
 
 </body>
