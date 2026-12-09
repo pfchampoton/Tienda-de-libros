@@ -2,37 +2,37 @@
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    // Obtener datos ingresados
-    const control = document.getElementById("control").value.trim();
+    // Get entered data
+    const studentID = document.getElementById("control").value.trim();
     const password = document.getElementById("password").value;
 
-    // Obtener usuarios registrados
-    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    // Get registered users
+    const users = JSON.parse(localStorage.getItem("usuarios")) || [];
 
-    // Buscar usuario
-    const usuarioEncontrado = usuarios.find(
-        u => u.control === control && u.password === password
+    // Find user
+    const foundUser = users.find(
+        u => u.control === studentID && u.password === password
     );
 
-    if (usuarioEncontrado) {
+    if (foundUser) {
 
-        alert("¡Bienvenido, " + usuarioEncontrado.nombre + "!");
+        alert("Welcome, " + foundUser.nombre + "!");
 
-        // Guardar sesión actual
+        // Save current session
         sessionStorage.setItem(
             "usuarioActivo",
             JSON.stringify({
-                nombre: usuarioEncontrado.nombre,
-                control: usuarioEncontrado.control,
-                especialidad: usuarioEncontrado.especialidad,
-                semestre: usuarioEncontrado.semestre
+                nombre: foundUser.nombre,
+                control: foundUser.control,
+                especialidad: foundUser.especialidad,
+                semestre: foundUser.semestre
             })
         );
 
-        // Entrar a la página principal
+        // Go to the main page
         window.location.href = "inicio.html";
 
     } else {
-        alert("Número de control o contraseña incorrectos.");
+        alert("Incorrect student ID number or password.");
     }
 });
