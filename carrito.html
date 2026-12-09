@@ -11,7 +11,7 @@
     box-sizing: border-box;
 }
 
-body {
+body { 
     font-family: Arial, sans-serif;
     margin: 0;
     background: #f2f2f2;
@@ -123,9 +123,26 @@ footer {
 
 <body>
 
+    <script>
+    const usuario = JSON.parse(
+        sessionStorage.getItem("usuarioActivo")
+    );
+
+    // Si no inició sesión, regresar al login
+    if (!usuario) {
+        window.location.href = "login.html";
+    }
+</script>
+
 <header>
     <h1>🦅 AGUILUCHASSHOPPING 🦅</h1>
     <p>Tu tienda de libros y productos escolares</p>
+
+    <p id="bienvenida"></p>
+
+    <button onclick="cerrarSesion()">
+        Cerrar sesión
+    </button>
 </header>
 
 <nav>
@@ -140,31 +157,51 @@ footer {
 <div class="contenedor">
 
     <div class="producto">
-        <img src="https://placehold.co/300x230?text=Ingles"
-             alt="Libro de Inglés">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.-ESfrPtA-F-JMOl_IFAQxwHaJh?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+             alt="Libro de Administracion">
         <h2>Inglés</h2>
-        <p class="precio">$100.00</p>
+        <p class="precio">$240.00</p>
         <button onclick="agregar(1)">
             Agregar al carrito
         </button>
     </div>
 
     <div class="producto">
-        <img src="https://placehold.co/300x230?text=Matematicas"
-             alt="Libro de Matemáticas">
-        <h2>Matemáticas</h2>
-        <p class="precio">$250.00</p>
-        <button onclick="agregar(2)">
+        <img src="https://imgv2-2-f.scribdassets.com/img/document/940298544/original/24155cd5d4/1?v=1"
+             alt="Libro de Historia">
+        <h2>Inglés</h2>
+        <p class="precio">$240.00</p>
+        <button onclick="agregar(1)">
             Agregar al carrito
         </button>
     </div>
 
     <div class="producto">
-        <img src="https://placehold.co/300x230?text=Energia"
+        <img src="https://imgv2-2-f.scribdassets.com/img/document/978730508/original/c6c71895eb/1?v=1"
+             alt="Libro de Inglés">
+        <h2>Inglés</h2>
+        <p class="precio">$240.00</p>
+        <button onclick="agregar(1)">
+            Agregar al carrito
+        </button>
+    </div>
+
+    <div class="producto">
+        <img src="https://www.libcientifica.com/imagenes/9789709/978970966310.GIF"
+             alt="Libro de Matemáticas">
+        <h2>Matemáticas</h2>
+        <p class="precio">$240.00</p>
+        <button onclick="agregar(1)">
+            Agregar al carrito
+        </button>
+    </div>
+
+    <div class="producto">
+        <img src="https://www.libcientifica.com/imagenes/9786076/978607632753.GIF"
              alt="Libro de Energía">
         <h2>La energía en los procesos de la vida diaria</h2>
-        <p class="precio">$200.00</p>
-        <button onclick="agregar(3)">
+        <p class="precio">$240.00</p>
+        <button onclick="agregar(1)">
             Agregar al carrito
         </button>
     </div>
@@ -221,15 +258,17 @@ footer {
 
 // Productos de la tienda
 const productos = [
-    {id: 1, nombre: "Inglés", precio: 100},
-    {id: 2, nombre: "Matemáticas", precio: 250},
-    {id: 3, nombre: "La energía en los procesos de la vida diaria", precio: 200}
+    {id: 1, nombre: "Inglés", precio: 240},
+    {id: 2, nombre: "Matemáticas", precio: 240},
+    {id: 3, nombre: "La energía en los procesos de la vida diaria", precio: 240},
+    {id: 2, nombre: "Conciencia historica", precio: 240},
+    {id: 2, nombre: "Aplicaciones de la administracion", precio: 240},
 ];
 
 // Carrito
 let carrito = [];
 
-// Agregar productos
+// Agregar productos (solo una unidad por libro)
 function agregar(id) {
 
     let producto = productos.find(p => p.id === id);
@@ -237,16 +276,16 @@ function agregar(id) {
     let existente = carrito.find(p => p.id === id);
 
     if (existente) {
-        existente.cantidad++;
-    } else {
-        carrito.push({
-            ...producto,
-            cantidad: 1
-        });
+        alert("Este libro ya está agregado. Solo puedes comprar uno.");
+        return;
     }
 
-    mostrarCarrito();
+    carrito.push({
+        ...producto,
+        cantidad: 1
+    });
 
+    mostrarCarrito();
 }
 
 // Mostrar carrito
@@ -263,7 +302,7 @@ function mostrarCarrito() {
 
     carrito.forEach(producto => {
 
-        let subtotal = producto.precio * producto.cantidad;
+        let subtotal = producto.precio;
 
         total += subtotal;
 
@@ -275,21 +314,13 @@ function mostrarCarrito() {
 
                 <br>
 
-                Cantidad: ${producto.cantidad}
+                Cantidad: 1
 
                 <br>
 
                 Subtotal: $${subtotal.toFixed(2)}
 
                 <br>
-
-                <button onclick="cambiarCantidad(${producto.id}, 1)">
-                    +
-                </button>
-
-                <button onclick="cambiarCantidad(${producto.id}, -1)">
-                    -
-                </button>
 
                 <button onclick="eliminar(${producto.id})">
                     Eliminar
@@ -301,22 +332,6 @@ function mostrarCarrito() {
 
     document.getElementById("total").textContent =
         total.toFixed(2);
-
-}
-
-// Cambiar cantidad
-function cambiarCantidad(id, cambio) {
-
-    let producto = carrito.find(p => p.id === id);
-
-    producto.cantidad += cambio;
-
-    if (producto.cantidad <= 0) {
-        eliminar(id);
-        return;
-    }
-
-    mostrarCarrito();
 
 }
 
@@ -345,11 +360,11 @@ document.getElementById("formulario")
     let pago = document.getElementById("pago").value;
 
     let total = carrito.reduce(
-        (suma, p) => suma + p.precio * p.cantidad, 0
+        (suma, p) => suma + p.precio, 0
     );
 
     let resumen = carrito.map(p =>
-        `${p.nombre} x${p.cantidad}`
+        `${p.nombre} x1`
     ).join("\n");
 
     alert(
@@ -369,6 +384,18 @@ document.getElementById("formulario")
 
 });
 
+</script>
+
+<script>
+    // Mostrar nombre del usuario
+    document.getElementById("bienvenida").textContent =
+        "Bienvenido: " + usuario.nombre;
+
+    // Cerrar sesión
+    function cerrarSesion() {
+        sessionStorage.removeItem("usuarioActivo");
+        window.location.href = "login.html";
+    }
 </script>
 
 </body>
