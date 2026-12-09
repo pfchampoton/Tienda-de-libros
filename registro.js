@@ -3,14 +3,14 @@ document.getElementById("registroForm").addEventListener("submit", function(even
     event.preventDefault();
 
     let password = document.getElementById("password").value;
-    let confirmar = document.getElementById("confirmar").value;
+    let confirmPassword = document.getElementById("confirmar").value;
 
-    if (password !== confirmar) {
-        alert("Las contraseñas no coinciden");
+    if (password !== confirmPassword) {
+        alert("Passwords do not match");
         return;
     }
 
-    alert("¡Registro exitoso!");
+    alert("Registration successful!");
 
     window.location.href = "login.html";
 });
